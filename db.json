@@ -1,0 +1,113 @@
+{
+  "users": [
+    {
+      "name": "saran",
+      "email": "saran12@gmail.com",
+      "city": "chennai",
+      "mobile": "1234567890",
+      "password": "Sar@123",
+      "id": "GLbpYTdsTk0"
+    },
+    {
+      "name": "maran",
+      "email": "maran12@gmail.com",
+      "city": "chennai",
+      "mobile": "1234567890",
+      "password": "Mar@123",
+      "id": "_jthB-7u9f0"
+    },
+    {
+      "name": "mathan",
+      "email": "mathan23@gmail.com",
+      "city": "chennai",
+      "mobile": "1234567890",
+      "password": "Mat@123",
+      "id": "oCKEeSYQbmU"
+    },
+    {
+      "name": "sridher",
+      "email": "sridher12@gmail.com",
+      "city": "chennai",
+      "mobile": "7894561230",
+      "password": "Sri@123",
+      "id": "14nDpjpLFsI"
+    },
+    {
+      "name": "raja",
+      "email": "raja12@gmail.com",
+      "city": "chennai",
+      "mobile": "7894561230",
+      "password": "Raj@123",
+      "id": "dwIv5KUTbMY"
+    },
+    {
+      "name": "kumar",
+      "email": "kumar12@gmail.com",
+      "city": "chennai",
+      "mobile": "1234567890",
+      "password": "Kumar@123",
+      "id": "Tu4VqqNm4VE"
+    },
+    {
+      "name": "Anandhan",
+      "email": "anandhan12@gmail.com",
+      "city": "chennai",
+      "mobile": "7894561230",
+      "password": "Ana@123",
+      "id": "zrK7Sg31Ix8"
+    },
+    {
+      "name": "nathish",
+      "email": "nathish12@gmail.com",
+      "city": "chennai",
+      "mobile": "1234567890",
+      "password": "Na@1234",
+      "id": "GeNHmNo7v0M"
+    }
+  ],
+  "notes": [
+    {
+      "title": "Gemini AI Integration",
+      "content": "Today I integrated Gemini AI into my React project. I created a gemini.js service file and connected the Gemini API using axios.post(). When the user clicks the AI Summary button, the note content is sent to Gemini API and the AI returns a summarized version of the note. This feature made my project smarter and more professional.",
+      "archived": false,
+      "userId": "oCKEeSYQbmU",
+      "id": "ujlAsv41Ng0"
+    },
+    {
+      "title": "Future Goals",
+      "content": "In the future, I want to improve this Notes Keeper project by adding dark mode, edit notes feature, image upload support, speech-to-text notes, and cloud database integration. I also want to learn backend development using Node.js and MongoDB to build fully professional applications.\n\n",
+      "archived": false,
+      "userId": "14nDpjpLFsI",
+      "id": "6sYG4X-vHDM"
+    },
+    {
+      "title": "Gemini AI Integration",
+      "content": "Today I integrated Gemini AI into my React project. I created a gemini.js service file and connected the Gemini API using axios.post(). When the user clicks the AI Summary button, the note content is sent to Gemini API and the AI returns a summarized version of the note. This feature made my project smarter and more professional.",
+      "archived": false,
+      "userId": "dwIv5KUTbMY",
+      "id": "slw_xFsARVw"
+    },
+    {
+      "title": "React Learning Journey",
+      "content": "Today I learned how React works with components, props, state, and routing. I also understood how to use useState and useEffect hooks. I created my own Notes Keeper project with login, signup, archive notes, search notes, and Gemini AI integration for note summarization. This project helped me understand frontend and backend connection using JSON Server and API calls.",
+      "archived": false,
+      "userId": "dwIv5KUTbMY",
+      "id": "osKidSvGmRs"
+    },
+    {
+      "title": "react",
+      "content": "I am learning react components",
+      "archived": false,
+      "userId": "zrK7Sg31Ix8",
+      "id": "F5_4Uykp3QI"
+    },
+    {
+      "title": "css",
+      "content": "I am learning css",
+      "archived": false,
+      "userId": "zrK7Sg31Ix8",
+      "id": "EYtG22vztpE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
