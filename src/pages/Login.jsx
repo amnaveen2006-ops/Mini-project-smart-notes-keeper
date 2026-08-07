@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../services/api"
 import { useNavigate, Link } from "react-router-dom";
 
 function Login() {
@@ -56,41 +56,35 @@ function Login() {
   };
 
   const handleLogin = async (e) => {
+  e.preventDefault();
 
-    e.preventDefault();
+  const isValid = validateForm();
 
-    const isValid =
-      validateForm();
+  if (!isValid) {
+    return;
+  }
 
-    if (!isValid) {
+  try {
+    const res = await api.post("/users/login", {
+      email,
+      password,
+    });
 
-      return;
+    localStorage.setItem("token", res.data.token);
 
-    }
+    navigate("/");
 
-    const res = await axios.get(
-      `http://localhost:3000/users?email=${email}&password=${password}`
-    );
+  } catch (error) {
+    console.error(error);
 
-    if (res.data.length > 0) {
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(res.data[0])
-      );
-
-      navigate("/");
-
+    if (error.response) {
+      alert(error.response.data.message);
     } else {
-
-      alert(
-        "Invalid email or password"
-      );
-
+      alert("Server connection failed");
     }
-
-  };
-
+  }
+};
+  
   return (
 
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 p-4">

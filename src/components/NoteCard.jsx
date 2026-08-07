@@ -1,9 +1,10 @@
 import { useState } from "react"; 
-import {summarizeNote} from "../services/gemini"
+import api from "../services/api";
 function NoteCard({
   note,
   onDelete,
-  onArchive
+  onArchive,
+handleEdit 
 }) {
 
   const [summary, setSummary] =
@@ -17,11 +18,11 @@ function NoteCard({
     setLoading(true);
 
     const result =
-      await summarizeNote(
-        note.content
+      await api.post("/gemini/summary",
+        {description: note.description}
       );
 
-    setSummary(result);
+    setSummary(result.data.summary);
 
     setLoading(false);
   };
@@ -50,7 +51,7 @@ function NoteCard({
 
         <p className="text-gray-700 leading-7 whitespace-pre-line break-words">
 
-          {note.content}
+          {note.description}
 
         </p>
 
@@ -65,6 +66,11 @@ function NoteCard({
           AI Summary
         </button>
 
+<button onClick={() => handleEdit(note)} 
+className="flex-1 min-w-[120px] bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-2xl font-bold shadow-lg" >
+  Edit Note
+</button>
+        
         <button
           onClick={() => onArchive(note)}
           className="flex-1 min-w-[120px] bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded-2xl font-bold shadow-lg"
@@ -73,7 +79,7 @@ function NoteCard({
         </button>
 
         <button
-          onClick={() => onDelete(note.id)}
+          onClick={() => onDelete(note._id)}
           className="flex-1 min-w-[120px] bg-red-500 hover:bg-red-600 text-white py-3 rounded-2xl font-bold shadow-lg"
         >
           Delete

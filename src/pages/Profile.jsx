@@ -1,13 +1,25 @@
+import {useState, useEffect } from "react";
+import api from "../services/api";
 import Navbar from "../components/Navbar";
 
 function Profile() {
+  const [user, setUser] = 
+  useState({});
+  const fetchUser = async () =>{
+    try{
+    const res = await api.get("/profile")
+    setUser(res.data)
+  }
+catch(error){
+  console.log(error.message)
+}
+}
 
-  const user =
-    JSON.parse(
-      localStorage.getItem("user")
-    );
+useEffect(() => {
+  fetchUser()
+},[]);
 
-  return (
+      return (
 
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-blue-100 to-indigo-100">
 

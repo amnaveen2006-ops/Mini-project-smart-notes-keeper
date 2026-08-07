@@ -1,22 +1,25 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 import Navbar from "../components/Navbar";
 
 function Archive() {
   const [notes, setNotes] = useState([]);
 
-  const fetchNotes = async () => {
-    const user = JSON.parse(localStorage.getItem("user"));
+  const token = localStorage.getItem("token");
 
-    const res = await axios.get(
-      `http://localhost:3000/notes?userId=${user.id}`
-    );
+  const fetchNotes = async () => {
+    try{
+    const res = await api.get("/notes");
 
     const archived = res.data.filter(
       (note) => note.archived
     );
 
     setNotes(archived);
+    }
+  catch(error){
+    console.log(error.message)
+  }
   };
 
   useEffect(() => {
@@ -24,18 +27,22 @@ function Archive() {
   }, []);
 
   const restoreNote = async (note) => {
+    try{
     const updated = {
       ...note,
       archived: false
     };
-
-    await axios.put(
-      `http://localhost:3000/notes/${note.id}`,
+await api.put(
+      `/notes/${note._id}`,
       updated
     );
 
     fetchNotes();
-  };
+  }
+catch(error){
+  console.log(error.message)
+}
+}
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-orange-50 to-amber-100">
@@ -66,7 +73,7 @@ function Archive() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {notes.map((note) => (
               <div
-                key={note.id}
+                key={note._id}
                 className="bg-white/90 backdrop-blur-md rounded-[35px] shadow-xl p-6 border border-yellow-100 hover:shadow-2xl transition duration-300"
               >
                 <div className="flex justify-between items-start gap-4">
@@ -87,7 +94,7 @@ function Archive() {
 
                 <div className="bg-slate-50 p-4 rounded-2xl mt-5">
                   <p className="text-gray-700 leading-7 whitespace-pre-line break-words">
-                    {note.content}
+                    {note.description}
                   </p>
                 </div>
 

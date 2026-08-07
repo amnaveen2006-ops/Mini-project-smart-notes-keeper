@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../services/api";
 import Navbar from "../components/Navbar";
 import NoteForm from "../components/NoteForm";
 import NoteCard from "../components/NoteCard";
@@ -7,15 +7,24 @@ import NoteCard from "../components/NoteCard";
 function Home() {
   const [notes, setNotes] = useState([]);
   const [search, setSearch] = useState("");
+const [title, setTitle] =
+    useState("");
+const [description, setDescription] =
+    useState("");
+
+  const [editNotes, setEditNotes] = 
+useState(null)
+
+  const token = localStorage.getItem("token");
 
   const fetchNotes = async () => {
-    const user = JSON.parse(localStorage.getItem("user"));
+    try {
+      const res = await api.get("/notes");
 
-    const res = await axios.get(
-      `http://localhost:3000/notes?userId=${user.id}`
-    );
-
-    setNotes(res.data);
+      setNotes(res.data);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   useEffect(() => {
@@ -23,49 +32,66 @@ function Home() {
   }, []);
 
   const addNote = async (note) => {
-    const user = JSON.parse(localStorage.getItem("user"));
-
-    const newNote = {
-      ...note,
-      userId: user.id
-    };
-
-    await axios.post(
-      "http://localhost:3000/notes",
-      newNote
-    );
-
-    fetchNotes();
+    try {
+      await api.post("/notes", note);
+fetchNotes();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const deleteNote = async (id) => {
-    await axios.delete(
-      `http://localhost:3000/notes/${id}`
-    );
-
-    fetchNotes();
+    try {
+      await api.delete(`/notes/${id}`);
+fetchNotes();
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const archiveNote = async (note) => {
-    const updated = {
-      ...note,
-      archived: true
-    };
+    try {
+      const updated = {
+        ...note,
+        archived: true,
+      };
 
-    await axios.put(
-      `http://localhost:3000/notes/${note.id}`,
-      updated
-    );
+      await api.put(`/notes/${note._id}`, updated, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-    fetchNotes();
+      fetchNotes();
+    } catch (error) {
+      console.error(error);
+    }
   };
-
-  const filteredNotes = notes.filter(
+const handleEdit = (notes) => {
+setTitle(notes.title)
+setDescription(notes.description)
+setEditNotes(notes)
+}
+  const handleUpdate = async () => {
+  try{
+  await api.put(`/notes/${editNotes._id}`,{
+    title,
+    description
+    });
+  setTitle("")
+  setDescription("")
+  setEditNotes(null)
+    fetchNotes();
+}
+catch(error){
+  console.log(error.message)
+}
+}
+  
+const filteredNotes = notes.filter(
     (note) =>
       !note.archived &&
-      note.title
-        .toLowerCase()
-        .includes(search.toLowerCase())
+      note.title.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -79,15 +105,21 @@ function Home() {
               type="text"
               placeholder="Search your notes..."
               value={search}
-              onChange={(e) =>
-                setSearch(e.target.value)
-              }
+              onChange={(e) => setSearch(e.target.value)}
               className="w-full bg-transparent text-lg p-2 outline-none"
             />
           </div>
         </div>
 
-        <NoteForm addNote={addNote} />
+        <NoteForm
+         addNote={addNote} 
+         handleUpdate = {handleUpdate}
+         editNotes = {editNotes}
+         title = {title}
+         description = {description}
+setTitle = {setTitle}         
+         setDescription = {setDescription}
+         />
 
         {filteredNotes.length === 0 ? (
           <div className="bg-white p-10 rounded-3xl text-center shadow-lg">
@@ -103,10 +135,11 @@ function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {filteredNotes.map((note) => (
               <NoteCard
-                key={note.id}
+                key={note._id}
                 note={note}
                 onDelete={deleteNote}
                 onArchive={archiveNote}
+              handleEdit = {handleEdit}
               />
             ))}
           </div>

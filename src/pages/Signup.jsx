@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 import { useNavigate, Link } from "react-router-dom";
 
 function Signup() {
@@ -117,12 +117,12 @@ function Signup() {
       password: formData.password
     };
 
-    await axios.post(
-      "http://localhost:3000/users",
+    await api.post(
+      "/users/register",
       userData
     );
 
-    navigate("/login");
+  navigate("/login");
 
   };
 
@@ -301,7 +301,7 @@ function Signup() {
 
           </div>
 
-          <button className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 rounded-2xl font-black text-lg shadow-xl hover:scale-[1.02] transition duration-300">
+          <button type="submit" className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 rounded-2xl font-black text-lg shadow-xl hover:scale-[1.02] transition duration-300">
 
             Create Account
 

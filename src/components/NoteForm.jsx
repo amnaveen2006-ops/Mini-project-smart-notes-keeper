@@ -1,28 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect} from "react";
+function NoteForm({ addNote, editNotes, handleUpdate, 
+title, setTitle, description, setDescription
+  }) {
 
-function NoteForm({ addNote }) {
+    useEffect(() =>{
+if(editNotes){
+  setTitle(editNotes.title)
+setDescription(editNotes.description)
+}
+},[editNotes])
 
-  const [title, setTitle] =
-    useState("");
-
-  const [content, setContent] =
-    useState("");
-
-  const handleSubmit = (e) => {
+    const handleSubmit = (e) => {
 
     e.preventDefault();
-
-    const note = {
+if(editNotes){handleUpdate()}
+    else {const note = {
       title,
-      content,
+      description,
       archived: false
     };
 
     addNote(note);
 
     setTitle("");
-    setContent("");
-  };
+    setDescription("");
+  }};
 
   return (
 
@@ -54,14 +56,14 @@ function NoteForm({ addNote }) {
         <div>
 
           <label className="font-bold text-gray-700">
-            Note Content
+            Note Description
           </label>
 
           <textarea
             placeholder="Write your note..."
-            value={content}
+            value={description}
             onChange={(e) =>
-              setContent(e.target.value)
+              setDescription(e.target.value)
             }
             className="w-full mt-2 border border-gray-200 p-4 rounded-2xl h-40 resize-none bg-gray-50 focus:ring-2 focus:ring-blue-400"
           />
@@ -69,10 +71,8 @@ function NoteForm({ addNote }) {
         </div>
 
         <button className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:scale-[1.02] text-white py-4 rounded-2xl font-bold text-lg shadow-xl">
-
-          Add Note
-
-        </button>
+{editNotes?"Update Note":"Add Note"}
+          </button>
 
       </div>
 
